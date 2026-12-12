@@ -1,0 +1,36 @@
+{
+  "name": "psychology",
+  "label": "心理学/人文培训",
+  "description": "蓝绿渐变治愈风，适合心理培训、人文讲座、咨询分享、软技能课程",
+  "colors": {
+    "primary": "2E5C8E",
+    "primaryDark": "1E3A5F",
+    "accent": "3D8B7A",
+    "accentLight": "5AAB9A",
+    "secondary": "E07843",
+    "secondaryLight": "E8956A",
+    "bg": "F8FAFC",
+    "bgDark": "E5E7EB",
+    "dark": "1E3A5F",
+    "text": "334155",
+    "textLight": "64748B",
+    "white": "FFFFFF",
+    "slate": "475569",
+    "bgGray": "F1F5F9"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Noto Sans SC",
+    "body": "Calibri",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 42, "bold": false},
+    "h2": {"size": 30, "bold": false},
+    "h3": {"size": 22, "bold": true},
+    "h4": {"size": 18, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 32, "bold": false}
+  }
+}

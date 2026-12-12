@@ -1,0 +1,36 @@
+{
+  "name": "finance",
+  "label": "金融银行/企业方案",
+  "description": "招商银行式红蓝对比，适合金融方案、银行提案、投资分析、客户汇报",
+  "colors": {
+    "primary": "C8152D",
+    "primaryDark": "8F0F1B",
+    "accent": "2175D9",
+    "accentLight": "4A93E6",
+    "secondary": "E26A74",
+    "secondaryLight": "F0A0A8",
+    "bg": "FFFFFF",
+    "bgDark": "F5F0F0",
+    "dark": "1F1F1F",
+    "text": "1F1F1F",
+    "textLight": "666666",
+    "white": "FFFFFF",
+    "slate": "445566",
+    "bgGray": "F5F3F3"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Microsoft YaHei",
+    "body": "Calibri",
+    "bodyCN": "Microsoft YaHei"
+  },
+  "typography": {
+    "h1": {"size": 54, "bold": true},
+    "h2": {"size": 46, "bold": true},
+    "h3": {"size": 26, "bold": true},
+    "h4": {"size": 20, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 32, "bold": true}
+  }
+}

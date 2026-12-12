@@ -1,0 +1,36 @@
+{
+  "name": "culture",
+  "label": "文化/教育/政务",
+  "description": "庄重典雅，适合文化传承、教育汇报、政务公文类演示",
+  "colors": {
+    "primary": "7A1A1A",
+    "primaryDark": "5A1010",
+    "accent": "C4933C",
+    "accentLight": "D4A843",
+    "secondary": "3D6B4F",
+    "secondaryLight": "5A8B6A",
+    "bg": "F8F4EC",
+    "bgDark": "EDE5D5",
+    "dark": "1A1A2E",
+    "text": "2D2D2D",
+    "textLight": "6B6B7B",
+    "white": "FFFFFF",
+    "slate": "475569",
+    "bgGray": "F0EBE0"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Noto Serif SC",
+    "body": "Calibri",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 44, "bold": true},
+    "h2": {"size": 32, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 20, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 36, "bold": true}
+  }
+}

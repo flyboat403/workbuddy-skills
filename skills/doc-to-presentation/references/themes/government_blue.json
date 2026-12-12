@@ -1,0 +1,36 @@
+{
+  "name": "government_blue",
+  "label": "政务科技/项目汇报",
+  "description": "稳重专业的科技蓝渐变风格，适合政府项目、科技规划、重点工程汇报",
+  "colors": {
+    "primary": "0050B3",
+    "primaryDark": "003080",
+    "accent": "00B4D8",
+    "accentLight": "33D6F0",
+    "secondary": "1A1A1A",
+    "secondaryLight": "4A4A4A",
+    "bg": "FFFFFF",
+    "bgDark": "EAF2FA",
+    "dark": "0D1A2D",
+    "text": "1A1A1A",
+    "textLight": "666666",
+    "white": "FFFFFF",
+    "slate": "445566",
+    "bgGray": "F2F5F8"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Noto Serif SC",
+    "body": "Calibri",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 44, "bold": true},
+    "h2": {"size": 32, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 20, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 36, "bold": true}
+  }
+}

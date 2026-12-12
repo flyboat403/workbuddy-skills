@@ -1,0 +1,36 @@
+{
+  "name": "business",
+  "label": "金融/商务/科技",
+  "description": "专业信任，适合商业计划、金融报告、科技展示类演示",
+  "colors": {
+    "primary": "1E2761",
+    "primaryDark": "141B45",
+    "accent": "FFB703",
+    "accentLight": "FFD04A",
+    "secondary": "CADCFC",
+    "secondaryLight": "E8F0FE",
+    "bg": "F5F7FB",
+    "bgDark": "E1E8F0",
+    "dark": "0F172A",
+    "text": "1E293B",
+    "textLight": "64748B",
+    "white": "FFFFFF",
+    "slate": "475569",
+    "bgGray": "F0F3F8"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Noto Serif SC",
+    "body": "Calibri",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 44, "bold": true},
+    "h2": {"size": 32, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 20, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 36, "bold": true}
+  }
+}

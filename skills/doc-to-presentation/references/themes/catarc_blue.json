@@ -1,0 +1,36 @@
+{
+  "name": "catarc_blue",
+  "label": "企业工程/产业报告",
+  "description": "中汽研式企业蓝+强调红，适合工程报告、产业汇报、企业宣传、商务提案",
+  "colors": {
+    "primary": "004098",
+    "primaryDark": "002870",
+    "accent": "CC0000",
+    "accentLight": "E63946",
+    "secondary": "4CAF50",
+    "secondaryLight": "6ECF72",
+    "bg": "FFFFFF",
+    "bgDark": "F5F5F5",
+    "dark": "1A1A2E",
+    "text": "333333",
+    "textLight": "999999",
+    "white": "FFFFFF",
+    "slate": "556677",
+    "bgGray": "F0F0F2"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Microsoft YaHei",
+    "body": "Calibri",
+    "bodyCN": "Microsoft YaHei"
+  },
+  "typography": {
+    "h1": {"size": 48, "bold": true},
+    "h2": {"size": 28, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 18, "bold": true},
+    "body": {"size": 18, "bold": false},
+    "caption": {"size": 14, "bold": false},
+    "emphasis": {"size": 36, "bold": true}
+  }
+}

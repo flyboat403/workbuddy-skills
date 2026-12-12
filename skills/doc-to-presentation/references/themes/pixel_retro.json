@@ -1,0 +1,36 @@
+{
+  "name": "pixel_retro",
+  "label": "极客技术/游戏展示",
+  "description": "深黑底霓虹绿+电蓝+赛博粉，游戏主机风格，适合技术分享、产品发布、极客演讲",
+  "colors": {
+    "primary": "39FF14",
+    "primaryDark": "0D1117",
+    "accent": "FF2E97",
+    "accentLight": "FF5AB0",
+    "secondary": "00D4FF",
+    "secondaryLight": "66E5FF",
+    "bg": "0D1117",
+    "bgDark": "161B22",
+    "dark": "0D1117",
+    "text": "E6EDF3",
+    "textLight": "8B949E",
+    "white": "FFFFFF",
+    "slate": "30363D",
+    "bgGray": "161B22"
+  },
+  "fonts": {
+    "heading": "Consolas",
+    "headingCN": "Noto Sans SC",
+    "body": "Courier New",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 48, "bold": true},
+    "h2": {"size": 34, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 18, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 38, "bold": true}
+  }
+}

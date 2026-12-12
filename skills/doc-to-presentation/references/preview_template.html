@@ -1,0 +1,943 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>演示预览</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #7A1A1A;
+  --primary-dark: #5A1010;
+  --gold: #C4933C;
+  --gold-light: #D4A843;
+  --forest: #3D6B4F;
+  --forest-light: #5A8B6A;
+  --cream: #F8F4EC;
+  --cream-dark: #EDE5D5;
+  --dark: #1A1A2E;
+  --text: #2D2D2D;
+  --text-light: #6B6B7B;
+  --white: #FFFFFF;
+  --slate: #475569;
+}
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: #E8E0D4;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Slide container - 16:9 aspect ratio */
+.slide {
+  width: 100%;
+  max-width: 1200px;
+  margin: 24px auto;
+  aspect-ratio: 16 / 9;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  display: flex;
+}
+
+/* ===== COVER SLIDE ===== */
+.slide-cover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 40%, #8B2A2A 100%);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+}
+
+.slide-cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 20% 80%, rgba(196,147,60,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(61,107,79,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.slide-cover .cover-tag {
+  font-size: 14px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  border: 1px solid rgba(196,147,60,0.4);
+  padding: 6px 20px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.slide-cover .cover-main {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 15px;
+  position: relative;
+  letter-spacing: 4px;
+}
+
+.slide-cover .cover-main .highlight {
+  color: var(--gold-light);
+}
+
+.slide-cover .cover-sub {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.slide-cover .cover-sub .accent {
+  color: var(--gold);
+}
+
+.slide-cover .cover-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 15px auto;
+}
+
+.slide-cover .cover-meta {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 2px;
+  margin-top: 10px;
+  position: relative;
+}
+
+/* ===== SECTION DIVIDER ===== */
+.slide-section {
+  background: linear-gradient(135deg, var(--forest) 0%, #2D5A40 100%);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+}
+
+.slide-section .section-number {
+  font-size: 72px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.08);
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-family: 'Noto Serif SC', serif;
+  line-height: 1;
+}
+
+.slide-section .section-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.slide-section h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 36px;
+  font-weight: 700;
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.slide-section .section-desc {
+  font-size: 18px;
+  opacity: 0.8;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* ===== CONTENT SLIDES ===== */
+.slide-content {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.slide-content .content-left {
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.slide-content .content-left .tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.slide-content .content-left h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.slide-content .content-left .subtitle {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--cream-dark);
+}
+
+.slide-content .content-left .points {
+  list-style: none;
+  flex: 1;
+}
+
+.slide-content .content-left .points li {
+  position: relative;
+  padding: 10px 0 10px 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  border-bottom: 1px solid #F0EBE0;
+}
+
+.slide-content .content-left .points li:last-child {
+  border-bottom: none;
+}
+
+.slide-content .content-left .points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.slide-content .content-right {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+}
+
+.slide-content .content-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-content .content-right .img-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  color: var(--white);
+}
+
+.slide-content .content-right .img-overlay .photo-credit {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ===== 2x2 GRID SLIDE ===== */
+.slide-grid {
+  background: var(--white);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.slide-grid .grid-header {
+  grid-column: 1 / -1;
+  padding: 30px 50px 10px;
+  background: var(--white);
+}
+
+.slide-grid .grid-header h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.slide-grid .grid-header .tag {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.slide-grid .grid-item {
+  padding: 20px 40px 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.slide-grid .grid-item:nth-child(2) { border-right: 1px solid var(--cream-dark); border-bottom: 1px solid var(--cream-dark); }
+.slide-grid .grid-item:nth-child(3) { border-bottom: 1px solid var(--cream-dark); }
+.slide-grid .grid-item:nth-child(4) { border-right: 1px solid var(--cream-dark); }
+.slide-grid .grid-item:nth-child(5) {  }
+
+.slide-grid .grid-item .item-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.slide-grid .grid-item h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 8px;
+}
+
+.slide-grid .grid-item p {
+  font-size: 14px;
+  color: var(--slate);
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* ===== TABLE OF CONTENTS ===== */
+.slide-toc {
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 80px;
+}
+
+.slide-toc h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 32px;
+  color: var(--dark);
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.slide-toc .toc-item {
+  display: flex;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--cream-dark);
+  gap: 20px;
+}
+
+.slide-toc .toc-item:last-child { border-bottom: none; }
+
+.slide-toc .toc-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.slide-toc .toc-text {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.slide-toc .toc-desc {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-left: auto;
+}
+
+/* ===== SUMMARY SLIDE ===== */
+.slide-summary {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--forest) 100%);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+}
+
+.slide-summary h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.slide-summary .summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.slide-summary .summary-item {
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+}
+
+.slide-summary .summary-item .s-num {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--gold-light);
+  font-family: 'Noto Serif SC', serif;
+}
+
+.slide-summary .summary-item .s-label {
+  font-size: 16px;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+.slide-summary .summary-footer {
+  margin-top: 40px;
+  font-size: 18px;
+  opacity: 0.7;
+  letter-spacing: 4px;
+}
+
+/* Added v2 layouts */
+
+/* Timeline */
+.slide-timeline {
+  background: var(--white);
+  flex-direction: column;
+  padding: 50px 60px;
+}
+.slide-timeline h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); margin-bottom: 30px; }
+.slide-timeline .timeline-track { position: relative; }
+.slide-timeline .timeline-line { width: 100%; height: 2px; background: var(--gold); margin: 20px 0 10px; }
+.slide-timeline .timeline-nodes { display: flex; justify-content: space-between; position: relative; top: -37px; }
+.slide-timeline .timeline-node { text-align: center; flex: 1; }
+.slide-timeline .timeline-dot { width: 16px; height: 16px; background: var(--primary); border-radius: 50%; margin: 0 auto 10px; }
+.slide-timeline .timeline-year { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.slide-timeline .timeline-desc { font-size: 13px; color: var(--slate); line-height: 1.5; padding: 0 8px; }
+
+/* Comparison */
+.slide-compare { background: var(--white); flex-direction: column; padding: 30px 50px; }
+.slide-compare h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); margin-bottom: 20px; }
+.slide-compare .compare-row { display: flex; gap: 20px; flex: 1; }
+.slide-compare .compare-col { flex: 1; background: var(--cream); border-radius: 8px; padding: 25px; position: relative; }
+.slide-compare .compare-col .col-accent { position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 8px 8px 0 0; }
+.slide-compare .compare-col h4 { font-size: 20px; font-weight: 700; margin-bottom: 15px; }
+.slide-compare .compare-col ul { list-style: none; }
+.slide-compare .compare-col li { padding: 6px 0; font-size: 14px; line-height: 1.5; }
+.slide-compare .compare-col li::before { content: '\2022'; color: var(--gold); margin-right: 8px; }
+.slide-compare .compare-divider { width: 2px; background: var(--gold); opacity: 0.3; border-radius: 1px; }
+
+/* Big Number */
+.slide-bignumber { background: var(--cream); flex-direction: column; justify-content: center; align-items: center; padding: 50px; }
+.slide-bignumber h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); margin-bottom: 30px; }
+.slide-bignumber .numbers-row { display: flex; gap: 40px; justify-content: center; }
+.slide-bignumber .number-block { text-align: center; }
+.slide-bignumber .big-num { font-size: 64px; font-weight: 900; font-family: 'Noto Serif SC', serif; color: var(--primary); }
+.slide-bignumber .num-label { font-size: 16px; color: var(--slate); margin-top: 6px; }
+.slide-bignumber .num-sub { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+/* Full Image Background */
+.slide-fullimg { position: relative; background: var(--dark); }
+.slide-fullimg img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+.slide-fullimg .fullimg-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px; }
+.slide-fullimg h2 { font-family: 'Noto Serif SC', serif; font-size: 42px; color: white; font-weight: 700; }
+.slide-fullimg .fullimg-sub { font-size: 16px; color: rgba(255,255,255,0.7); margin-top: 15px; }
+.slide-fullimg .fullimg-credit { position: absolute; bottom: 15px; right: 25px; font-size: 11px; color: rgba(255,255,255,0.5); }
+
+/* Flow Steps */
+.slide-flow { background: var(--white); flex-direction: column; padding: 30px 50px; }
+.slide-flow h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); margin-bottom: 30px; }
+.slide-flow .flow-row { display: flex; align-items: flex-start; justify-content: space-between; flex: 1; }
+.slide-flow .flow-step { flex: 1; text-align: center; }
+.slide-flow .flow-num { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; margin: 0 auto 10px; }
+.slide-flow .flow-title { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.slide-flow .flow-desc { font-size: 13px; color: var(--slate); line-height: 1.5; padding: 0 10px; }
+.slide-flow .flow-arrow { display: flex; align-items: center; padding-top: 10px; font-size: 24px; color: var(--gold); }
+
+/* Two Column Text */
+.slide-twocol { background: var(--white); flex-direction: column; padding: 30px 50px; }
+.slide-twocol h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); margin-bottom: 15px; }
+.slide-twocol .twocol-divider { width: 100%; height: 1px; background: var(--cream-dark); margin-bottom: 20px; }
+.slide-twocol .twocol-row { display: flex; gap: 30px; flex: 1; }
+.slide-twocol .twocol-item { flex: 1; }
+.slide-twocol .twocol-item h4 { font-size: 18px; color: var(--primary); font-weight: 700; margin-bottom: 10px; }
+.slide-twocol .twocol-item p { font-size: 13px; color: var(--text); line-height: 1.6; }
+.slide-twocol .twocol-sep { width: 2px; background: var(--cream-dark); border-radius: 1px; }
+
+/* Three Cards */
+.slide-threecards { background: var(--white); flex-direction: column; padding: 30px 50px; }
+.slide-threecards h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); margin-bottom: 25px; }
+.slide-threecards .cards-row { display: flex; gap: 15px; flex: 1; }
+.slide-threecards .card { flex: 1; background: var(--cream); border-radius: 8px; padding: 25px 20px; display: flex; flex-direction: column; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.slide-threecards .card .card-accent { position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 8px 8px 0 0; }
+.slide-threecards .card h4 { font-size: 18px; font-weight: 700; color: var(--forest); margin: 8px 0 10px; }
+.slide-threecards .card p { font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+/* Quote */
+.slide-quote { background: var(--cream); flex-direction: column; justify-content: center; padding: 60px 80px; }
+.slide-quote .quote-block { display: flex; gap: 20px; }
+.slide-quote .quote-bar { width: 5px; background: var(--gold); border-radius: 3px; flex-shrink: 0; }
+.slide-quote .quote-text { font-size: 22px; font-style: italic; font-family: 'Noto Serif SC', serif; color: var(--text); line-height: 1.6; }
+.slide-quote .quote-source { text-align: right; font-size: 13px; color: var(--text-light); margin-top: 15px; }
+
+/* Data Table */
+.slide-table { background: var(--white); flex-direction: column; padding: 30px 50px; }
+.slide-table h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); margin-bottom: 20px; }
+.slide-table table { width: 100%; border-collapse: collapse; }
+.slide-table th { background: var(--primary); color: white; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+.slide-table td { padding: 9px 14px; font-size: 13px; color: var(--text); text-align: center; border-bottom: 1px solid var(--cream-dark); }
+.slide-table tr:nth-child(even) td { background: var(--cream); }
+
+/* Mixed Content */
+.slide-mixed { background: var(--white); padding: 30px 50px; display: flex; gap: 30px; }
+.slide-mixed .mixed-left { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.slide-mixed .mixed-left .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 2px; margin-bottom: 8px; }
+.slide-mixed .mixed-left h3 { font-family: 'Noto Serif SC', serif; font-size: 28px; color: var(--primary); font-weight: 700; margin-bottom: 10px; }
+.slide-mixed .mixed-left .subtitle { font-size: 14px; color: var(--text-light); margin-bottom: 15px; padding-bottom: 12px; border-bottom: 2px solid var(--cream-dark); }
+.slide-mixed .mixed-left ul { list-style: none; }
+.slide-mixed .mixed-left li { padding: 6px 0; font-size: 14px; line-height: 1.5; padding-left: 20px; position: relative; }
+.slide-mixed .mixed-left li::before { content: ''; position: absolute; left: 0; top: 12px; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; }
+.slide-mixed .mixed-right { width: 370px; display: flex; align-items: center; position: relative; }
+.slide-mixed .mixed-right img { width: 100%; border-radius: 6px; }
+.slide-mixed .mixed-right .photo-credit { position: absolute; bottom: 6px; right: 6px; font-size: 10px; color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 4px; }
+
+@media (max-width: 768px) {
+  .slide { max-width: 100%; margin: 12px; border-radius: 8px; }
+  .slide-cover .cover-main { font-size: 32px; }
+  .slide-cover .cover-sub { font-size: 18px; letter-spacing: 4px; }
+  .slide-content { grid-template-columns: 1fr; }
+  .slide-content .content-right { min-height: 200px; }
+  .slide-toc { padding: 30px 20px; }
+  .slide-toc .toc-text { font-size: 16px; }
+  .slide-toc .toc-desc { display: none; }
+  .slide-summary .summary-grid { grid-template-columns: 1fr; gap: 15px; }
+  .slide-grid { grid-template-columns: 1fr; }
+  .slide-grid .grid-item:nth-child(2),
+  .slide-grid .grid-item:nth-child(3),
+  .slide-grid .grid-item:nth-child(4) { border-right: none; }
+  .slide-section h2 { font-size: 28px; }
+}
+
+/* Navigation */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(26,26,46,0.9);
+  backdrop-filter: blur(10px);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+}
+
+.nav-bar .nav-title {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.nav-bar .nav-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-bar .nav-controls button {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.nav-bar .nav-controls button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.nav-bar .page-indicator {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  min-width: 60px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <span class="nav-title">演示预览</span>
+  <div class="nav-controls">
+    <span class="page-indicator" id="pageInfo">1 / 15</span>
+    <button onclick="goSlide(-1)">◀ 上一页</button>
+    <button onclick="goSlide(1)">下一页 ▶</button>
+  </div>
+</div>
+
+<div id="slidesContainer">
+<!-- ===== SLIDE 1: Cover ===== -->
+<div class="slide slide-cover" data-slide="1">
+  <div class="cover-tag">[单位名称]</div>
+  <div class="cover-main">[主标题]</div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">[副标题] · [日期]</div>
+</div>
+
+<!-- ===== SLIDE 2: TOC ===== -->
+<div class="slide slide-toc" data-slide="2">
+  <h2>目录</h2>
+  <div class="toc-item">
+    <div class="toc-num">1</div>
+    <div class="toc-text">[章节标题 1]</div>
+    <div class="toc-desc">[简要描述]</div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-num">2</div>
+    <div class="toc-text">[章节标题 2]</div>
+    <div class="toc-desc">[简要描述]</div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-num">3</div>
+    <div class="toc-text">[章节标题 3]</div>
+    <div class="toc-desc">[简要描述]</div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: Section Divider ===== -->
+<div class="slide slide-section" data-slide="3">
+  <div class="section-number">01</div>
+  <div class="section-icon">&#x25A0;</div>
+  <h2>[章节标题]</h2>
+  <div class="section-desc">[章节描述]</div>
+</div>
+
+<!-- ===== SLIDE 4: Content (left-right) ===== -->
+<div class="slide slide-content" data-slide="4">
+  <div class="content-left">
+    <div class="tag">[标签]</div>
+    <h3>[标题]</h3>
+    <div class="subtitle">[副标题]</div>
+    <ul class="points">
+      <li>[要点 1]</li>
+      <li>[要点 2]</li>
+      <li>[要点 3]</li>
+      <li>[要点 4]</li>
+    </ul>
+  </div>
+  <div class="content-right">
+    <img src="[图片URL]" alt="配图" loading="lazy">
+    <div class="img-overlay">
+      <div class="photo-credit">Photo by [摄影师] on Pexels</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5: 2x2 Grid ===== -->
+<div class="slide slide-grid" data-slide="5">
+  <div class="grid-header">
+    <div class="tag">[标签]</div>
+    <h3>[标题]</h3>
+  </div>
+  <div class="grid-item">
+    <div class="item-icon">&#x25A0;</div>
+    <h4>[子标题 1]</h4>
+    <p>[描述内容]</p>
+  </div>
+  <div class="grid-item">
+    <div class="item-icon">&#x25A0;</div>
+    <h4>[子标题 2]</h4>
+    <p>[描述内容]</p>
+  </div>
+  <div class="grid-item">
+    <div class="item-icon">&#x25A0;</div>
+    <h4>[子标题 3]</h4>
+    <p>[描述内容]</p>
+  </div>
+  <div class="grid-item">
+    <div class="item-icon">&#x25A0;</div>
+    <h4>[子标题 4]</h4>
+    <p>[描述内容]</p>
+  </div>
+</div>
+
+<!-- ===== SLIDE 6: Timeline ===== -->
+<div class="slide slide-timeline" data-slide="6">
+  <h3>[时间轴标题]</h3>
+  <div class="timeline-track">
+    <div class="timeline-line"></div>
+    <div class="timeline-nodes">
+      <div class="timeline-node">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020</div>
+        <div class="timeline-desc">[阶段描述]</div>
+      </div>
+      <div class="timeline-node">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2022</div>
+        <div class="timeline-desc">[阶段描述]</div>
+      </div>
+      <div class="timeline-node">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2024</div>
+        <div class="timeline-desc">[阶段描述]</div>
+      </div>
+      <div class="timeline-node">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2026</div>
+        <div class="timeline-desc">[阶段描述]</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 7: Comparison ===== -->
+<div class="slide slide-compare" data-slide="7">
+  <h3>[对比标题]</h3>
+  <div class="compare-row">
+    <div class="compare-col">
+      <div class="col-accent" style="background:var(--primary)"></div>
+      <h4 style="color:var(--primary)">[A 方]</h4>
+      <ul>
+        <li>[要点 1]</li>
+        <li>[要点 2]</li>
+        <li>[要点 3]</li>
+      </ul>
+    </div>
+    <div class="compare-divider"></div>
+    <div class="compare-col">
+      <div class="col-accent" style="background:var(--forest)"></div>
+      <h4 style="color:var(--forest)">[B 方]</h4>
+      <ul>
+        <li>[要点 1]</li>
+        <li>[要点 2]</li>
+        <li>[要点 3]</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 8: Big Number ===== -->
+<div class="slide slide-bignumber" data-slide="8">
+  <h3>[核心指标标题]</h3>
+  <div class="numbers-row">
+    <div class="number-block">
+      <div class="big-num">500+</div>
+      <div class="num-label">[指标说明]</div>
+    </div>
+    <div class="number-block">
+      <div class="big-num">85%</div>
+      <div class="num-label">[指标说明]</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 9: Full Image Background ===== -->
+<div class="slide slide-fullimg" data-slide="9">
+  <img src="[图片URL]" alt="背景图" loading="lazy">
+  <div class="fullimg-overlay">
+    <h2>[核心标题]</h2>
+    <div class="fullimg-sub">[副标题描述]</div>
+  </div>
+  <div class="fullimg-credit">Photo by [摄影师] on Pexels</div>
+</div>
+
+<!-- ===== SLIDE 10: Flow Steps ===== -->
+<div class="slide slide-flow" data-slide="10">
+  <h3>[流程标题]</h3>
+  <div class="flow-row">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-title">[步骤 1]</div>
+      <div class="flow-desc">[步骤描述]</div>
+    </div>
+    <div class="flow-arrow">&raquo;</div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-title">[步骤 2]</div>
+      <div class="flow-desc">[步骤描述]</div>
+    </div>
+    <div class="flow-arrow">&raquo;</div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-title">[步骤 3]</div>
+      <div class="flow-desc">[步骤描述]</div>
+    </div>
+    <div class="flow-arrow">&raquo;</div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-title">[步骤 4]</div>
+      <div class="flow-desc">[步骤描述]</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 11: Two Column Text ===== -->
+<div class="slide slide-twocol" data-slide="11">
+  <h3>[标题]</h3>
+  <div class="twocol-divider"></div>
+  <div class="twocol-row">
+    <div class="twocol-item">
+      <h4>[左栏标题]</h4>
+      <p>[左栏正文内容，可以包含多段文字描述。]</p>
+    </div>
+    <div class="twocol-sep"></div>
+    <div class="twocol-item">
+      <h4>[右栏标题]</h4>
+      <p>[右栏正文内容，可以包含多段文字描述。]</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 12: Three Cards ===== -->
+<div class="slide slide-threecards" data-slide="12">
+  <h3>[标题]</h3>
+  <div class="cards-row">
+    <div class="card">
+      <div class="card-accent" style="background:var(--primary)"></div>
+      <h4 style="color:var(--primary)">[卡片 1]</h4>
+      <p>[卡片描述内容]</p>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--gold)"></div>
+      <h4 style="color:var(--gold)">[卡片 2]</h4>
+      <p>[卡片描述内容]</p>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--forest)"></div>
+      <h4 style="color:var(--forest)">[卡片 3]</h4>
+      <p>[卡片描述内容]</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 13: Quote ===== -->
+<div class="slide slide-quote" data-slide="13">
+  <div class="quote-block">
+    <div class="quote-bar"></div>
+    <div>
+      <div class="quote-text">[引文内容，用一句话概括核心思想或重要观点。]</div>
+      <div class="quote-source">&mdash;&mdash; [来源/作者]</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 14: Data Table ===== -->
+<div class="slide slide-table" data-slide="14">
+  <h3>[表格标题]</h3>
+  <table>
+    <thead>
+      <tr><th>[列 1]</th><th>[列 2]</th><th>[列 3]</th><th>[列 4]</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>[数据]</td><td>[数据]</td><td>[数据]</td><td>[数据]</td></tr>
+      <tr><td>[数据]</td><td>[数据]</td><td>[数据]</td><td>[数据]</td></tr>
+      <tr><td>[数据]</td><td>[数据]</td><td>[数据]</td><td>[数据]</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== SLIDE 15: Mixed Content ===== -->
+<div class="slide slide-mixed" data-slide="15">
+  <div class="mixed-left">
+    <div class="tag">[标签]</div>
+    <h3>[标题]</h3>
+    <div class="subtitle">[副标题]</div>
+    <ul>
+      <li>[要点 1]</li>
+      <li>[要点 2]</li>
+      <li>[要点 3]</li>
+    </ul>
+  </div>
+  <div class="mixed-right">
+    <img src="[图片URL]" alt="配图" loading="lazy">
+    <div class="photo-credit">Photo by [摄影师] on Pexels</div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 16: Summary ===== -->
+<div class="slide slide-summary" data-slide="16">
+  <h2>[总结标题]</h2>
+  <div class="summary-grid">
+    <div class="summary-item">
+      <div class="s-num">[核心 1]</div>
+      <div class="s-label">[描述]</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-num">[核心 2]</div>
+      <div class="s-label">[描述]</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-num">[核心 3]</div>
+      <div class="s-label">[描述]</div>
+    </div>
+  </div>
+  <div class="summary-footer">[底部信息]</div>
+</div>
+
+</div>
+
+<script>
+let currentSlide = 1;
+const totalSlides = 16;
+
+function updatePage() {
+  const slides = document.querySelectorAll('.slide');
+  slides.forEach((s, i) => {
+    s.style.display = (i + 1 === currentSlide) ? 'flex' : 'none';
+  });
+  document.getElementById('pageInfo').textContent = `${currentSlide} / ${totalSlides}`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goSlide(dir) {
+  currentSlide = Math.max(1, Math.min(totalSlides, currentSlide + dir));
+  updatePage();
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goSlide(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goSlide(-1);
+});
+
+updatePage();
+</script>
+
+</body>
+</html>

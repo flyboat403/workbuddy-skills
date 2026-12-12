@@ -1,0 +1,36 @@
+{
+  "name": "medical",
+  "label": "医学健康/研究报告",
+  "description": "医疗蓝+活力橙+生命绿配色，适合医学报告、病例讨论、健康讲座",
+  "colors": {
+    "primary": "0066B3",
+    "primaryDark": "004080",
+    "accent": "FF6B35",
+    "accentLight": "FF8C5A",
+    "secondary": "00A86B",
+    "secondaryLight": "33C98A",
+    "bg": "FFFFFF",
+    "bgDark": "E8F5EE",
+    "dark": "1A2E2A",
+    "text": "333333",
+    "textLight": "666666",
+    "white": "FFFFFF",
+    "slate": "445555",
+    "bgGray": "F0F5F3"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Noto Serif SC",
+    "body": "Calibri",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 44, "bold": true},
+    "h2": {"size": 32, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 20, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 36, "bold": true}
+  }
+}

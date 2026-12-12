@@ -1,0 +1,36 @@
+{
+  "name": "academic_blue",
+  "label": "学术答辩/论文汇报",
+  "description": "严谨专业的深蓝+红色点缀，适合论文答辩、科研汇报、课题申报",
+  "colors": {
+    "primary": "003366",
+    "primaryDark": "002244",
+    "accent": "CC0000",
+    "accentLight": "E63946",
+    "secondary": "0066CC",
+    "secondaryLight": "3399FF",
+    "bg": "FFFFFF",
+    "bgDark": "E6EEF5",
+    "dark": "001A33",
+    "text": "333333",
+    "textLight": "666666",
+    "white": "FFFFFF",
+    "slate": "445566",
+    "bgGray": "F0F3F6"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Noto Serif SC",
+    "body": "Calibri",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 44, "bold": true},
+    "h2": {"size": 32, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 20, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 36, "bold": true}
+  }
+}

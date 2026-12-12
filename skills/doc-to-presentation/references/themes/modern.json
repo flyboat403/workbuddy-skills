@@ -1,0 +1,36 @@
+{
+  "name": "modern",
+  "label": "互联网/创业/通用",
+  "description": "简约现代，适合创业路演、产品发布、通用汇报类演示",
+  "colors": {
+    "primary": "1A1A2E",
+    "primaryDark": "0D0D1A",
+    "accent": "E94560",
+    "accentLight": "FF6B81",
+    "secondary": "0F3460",
+    "secondaryLight": "1A508B",
+    "bg": "F8F9FA",
+    "bgDark": "E9ECEF",
+    "dark": "1A1A2E",
+    "text": "212529",
+    "textLight": "6C757D",
+    "white": "FFFFFF",
+    "slate": "495057",
+    "bgGray": "F1F3F5"
+  },
+  "fonts": {
+    "heading": "Georgia",
+    "headingCN": "Noto Serif SC",
+    "body": "Calibri",
+    "bodyCN": "Noto Sans SC"
+  },
+  "typography": {
+    "h1": {"size": 44, "bold": true},
+    "h2": {"size": 32, "bold": true},
+    "h3": {"size": 24, "bold": true},
+    "h4": {"size": 20, "bold": true},
+    "body": {"size": 16, "bold": false},
+    "caption": {"size": 12, "bold": false},
+    "emphasis": {"size": 36, "bold": true}
+  }
+}
