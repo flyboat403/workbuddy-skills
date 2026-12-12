@@ -17,6 +17,7 @@
 | [official-document-workflow](skills/official-document-workflow/) | 中文公文写作/审改/排版（GB/T 9704-2012），docx 输出 | 收集（SkillHub v1.0.0） |
 | [jianbao-generator](skills/jianbao-generator/) | 微信文章套版生成为名师工作室简报 docx（红头/仿宋/自动编号） | 自创（含简报模板） |
 | [literature-review-crafting](skills/literature-review-crafting/) | 文献综述撰写与科研创新发现：六步法（拆结构→审概念→建矩阵→查测量→找争议→推缺口），产出综述框架、概念矩阵、争议地图与可检验研究缺口 | 自创 · MIT |
+| [vocational-major-adjustment](skills/vocational-major-adjustment/) | 职业院校专业设置与方向调整方案编制：政策条款对照表→学籍师资核验→专业目录比对→组群论证→Word 成稿与备案附件（内置广元政策库） | 自创 · MIT |
 
 ## 安装
 
@@ -34,6 +35,7 @@ cp -r skills/brand-icon-collector ~/.workbuddy-ai/skills/
 - `pexels-image-downloader`：需配置 `PEXELS_API_KEY` 环境变量（[免费申请](https://www.pexels.com/api/)）
 - `z-video-downloader`：依赖 yt-dlp，见其 SKILL.md
 - `chinese-literature`：CNKI 通道依赖浏览器注入环境，NCPSSD 通道零依赖
+- `vocational-major-adjustment`：`pip install openpyxl xlrd`（读 .xls 底稿需 xlrd）；内置广元市政策库仅限当地学校使用，外地需自备当地政策文件
 
 ## 来源与许可
 
