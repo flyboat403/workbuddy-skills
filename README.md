@@ -16,6 +16,7 @@
 | [z-video-downloader](skills/z-video-downloader/) | 视频链接/清单批量下载（YouTube/B站/抖音/视频号等），断点续传 | 收集 + 本地修补（补丁记录见其 LOCAL-PATCHES.md） |
 | [official-document-workflow](skills/official-document-workflow/) | 中文公文写作/审改/排版（GB/T 9704-2012），docx 输出 | 收集（SkillHub v1.0.0） |
 | [jianbao-generator](skills/jianbao-generator/) | 微信文章套版生成为名师工作室简报 docx（红头/仿宋/自动编号） | 自创（含简报模板） |
+| [literature-review-crafting](skills/literature-review-crafting/) | 文献综述撰写与科研创新发现：六步法（拆结构→审概念→建矩阵→查测量→找争议→推缺口），产出综述框架、概念矩阵、争议地图与可检验研究缺口 | 自创 · MIT |
 
 ## 安装
 
