@@ -19,6 +19,7 @@
 | [literature-review-crafting](skills/literature-review-crafting/) | 文献综述撰写与科研创新发现：六步法（拆结构→审概念→建矩阵→查测量→找争议→推缺口），产出综述框架、概念矩阵、争议地图与可检验研究缺口 | 自创 · MIT |
 | [vocational-major-adjustment](skills/vocational-major-adjustment/) | 职业院校专业设置与方向调整方案编制：政策条款对照表→学籍师资核验→专业目录比对→组群论证→Word 成稿与备案附件（内置广元政策库） | 自创 · MIT |
 | [doc-to-presentation](skills/doc-to-presentation/) | Word/PDF 文档转 16:9 专业 PPTX：自动分析结构、16 种版式、11 套主题、HTML 预览与可编辑 PPTX 输出 | 自创 · MIT |
+| [dashboard-builder](skills/dashboard-builder/) | 数据看板构建：19 种图表 + 8 命名布局 + 3 主题，导出单文件 HTML（零外链可离线）；pandas 统计层支持多源合并、透视、同比环比；附十领域指标配方 | 收集 + 深度改造（原版 [BytesAgain](https://bytesagain.com)，经 SkillHub 分发）；**设计规则引自 [dashboard-design](https://github.com/abdiraimov-otabek/dashboard-design-skill)（Otabek Abdiraimov，MIT）** |
 
 ## 安装
 
