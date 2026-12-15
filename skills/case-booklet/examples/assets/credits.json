@@ -1,0 +1,22 @@
+[
+  {
+    "company": "晨光咖啡",
+    "kind": "photo",
+    "provider": "pexels",
+    "query": "barista coffee shop counter",
+    "photo_id": 39784928,
+    "photographer": "Iryna Varanovich",
+    "photographer_url": "https://www.pexels.com/@luchik",
+    "page": "https://www.pexels.com/photo/cozy-cafe-entrance-with-warm-lighting-and-barista-39784928/"
+  },
+  {
+    "company": "步云运动",
+    "kind": "photo",
+    "provider": "pexels",
+    "query": "sport store sneakers shop assistant",
+    "photo_id": 34003822,
+    "photographer": "Dmitry Alexandrovich",
+    "photographer_url": "https://www.pexels.com/@dmitry93",
+    "page": "https://www.pexels.com/photo/white-sneakers-display-in-shoe-store-34003822/"
+  }
+]

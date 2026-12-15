@@ -20,6 +20,7 @@
 | [vocational-major-adjustment](skills/vocational-major-adjustment/) | 职业院校专业设置与方向调整方案编制：政策条款对照表→学籍师资核验→专业目录比对→组群论证→Word 成稿与备案附件（内置广元政策库） | 自创 · MIT |
 | [doc-to-presentation](skills/doc-to-presentation/) | Word/PDF 文档转 16:9 专业 PPTX：自动分析结构、16 种版式、11 套主题、HTML 预览与可编辑 PPTX 输出 | 自创 · MIT |
 | [dashboard-builder](skills/dashboard-builder/) | 数据看板构建：19 种图表 + 8 命名布局 + 3 主题，导出单文件 HTML（零外链可离线）；pandas 统计层支持多源合并、透视、同比环比；附十领域指标配方 | 收集 + 深度改造（原版 [BytesAgain](https://bytesagain.com)，经 SkillHub 分发）；**设计规则引自 [dashboard-design](https://github.com/abdiraimov-otabek/dashboard-design-skill)（Otabek Abdiraimov，MIT）** |
+| [case-booklet](skills/case-booklet/) | 案例文档排版为 126×180mm B6 案例画册：封面 + 每案例双页（左视觉页大图 / 右分析页双栏）+ 封底，输出单文件 HTML 或 PDF；含实测版式参数（斜切色块 / S 曲线竖条 / 渐变）、无头浏览器自动收缩与放大档位、取图与白底转透明配图 | 自创 · MIT |
 
 ## 安装
 
@@ -39,6 +40,7 @@ cp -r skills/brand-icon-collector ~/.workbuddy-ai/skills/
 - `chinese-literature`：CNKI 通道依赖浏览器注入环境，NCPSSD 通道零依赖
 - `vocational-major-adjustment`：`pip install openpyxl xlrd`（读 .xls 底稿需 xlrd）；内置广元市政策库仅限当地学校使用，外地需自备当地政策文件
 - `doc-to-presentation`：配图需 `PEXELS_API_KEY` 环境变量（[免费申请](https://www.pexels.com/api/)）；PPTX 生成用 pptxgenjs，验证用 `python-pptx`
+- `case-booklet`：Python 3.9+（渲染 HTML 标准库足够）；自动档位探测与导出 PDF 需本机 Chrome / Chromium / Edge；可选 `pip install segno`（二维码）、`pip install pillow`（取图缩放裁切与白底转透明）；取图可选 `PEXELS_API_KEY` / zimage-cli / `AGNES_CN_API_KEY` / 内置 ImageGen，都没有也可直接给本地图片路径
 
 ## 来源与许可
 

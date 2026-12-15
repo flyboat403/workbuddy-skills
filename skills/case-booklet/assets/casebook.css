@@ -1,0 +1,165 @@
+/* ============================================================
+   case-booklet — 126×180mm B6 案例画册版式
+   版式来源：《AI先锋未来人才大赛先进案例实录》实测还原
+   详见 references/layout-spec.md
+   ============================================================ */
+
+@page { size: 126mm 180mm; margin: 0; }
+
+:root{
+  --ink:#161616;
+  --mut:#4d4d4d;
+  --faint:#8a8a8a;
+  --warm:#FFFCF9;       /* 视觉页顶部暖白 */
+  --bar:#5F5F5F;        /* 跨页中缝深灰竖条 */
+  --gold:#A0906B;       /* 金色点缀 */
+  --gold-2:#C8A96E;
+  --font:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block}
+p{margin:0}
+
+.page{
+  width:126mm; height:180mm;
+  position:relative; overflow:hidden;
+  background:#fff;
+  page-break-after:always; break-after:page;
+}
+.page.last{page-break-after:auto; break-after:auto;}
+
+@media screen{
+  body{background:#e6e7e9;padding:8mm 0}
+  .page{margin:0 auto 8mm;box-shadow:0 1mm 5mm rgba(0,0,0,.16)}
+}
+@media print{
+  .page{margin:0;box-shadow:none}
+}
+
+/* ============ 品牌行（封面 / 封底共用） ============ */
+.brands{display:flex;align-items:center;gap:2.4mm;font-size:7.2pt;font-weight:700;letter-spacing:.01em;color:#111;line-height:1}
+.brands .sep{width:.25mm;height:3.8mm;background:#9a9a9a;flex:none}
+.brand-item{display:inline-flex;align-items:center;gap:1.3mm}
+.brand-item img{height:4.4mm;width:auto}
+.brand-mark{width:4.2mm;height:4.2mm;border-radius:.7mm;background:linear-gradient(135deg,#2b5cff,#38a8ff);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:4.6pt;font-weight:800;letter-spacing:0;flex:none}
+.brand-item .b{border-radius:50%;width:4.2mm;height:4.2mm;background:linear-gradient(135deg,#1a8cff,#46c8ff);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:4.6pt;font-weight:800;flex:none}
+
+/* ============ 封面 ============ */
+.cover{background:#FDFEFF}
+.cover .art{position:absolute;left:0;top:0;width:126mm;height:180mm;pointer-events:none}
+/* 封面主视觉也可以是「按内容生成的图」：整幅铺满 + 左侧白色渐隐保证标题可读 */
+.cover .cover-art{position:absolute;inset:0;overflow:hidden;background:#0e1b33}
+.cover .cover-art img{width:100%;height:100%;object-fit:cover}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(97deg,rgba(255,255,255,.985) 0%,rgba(255,255,255,.965) 36%,rgba(255,255,255,.72) 54%,rgba(255,255,255,.18) 70%,rgba(255,255,255,0) 82%)}
+.cover .brands{position:absolute;left:9.5mm;top:11mm}
+.cover .head{position:absolute;left:9.5mm;top:32.5mm;width:112mm}
+.c-l1{font-size:30pt;font-weight:900;line-height:1.1;letter-spacing:-.005em;display:flex;align-items:flex-start}
+.c-l1 .ai{display:inline-block;color:#6C7BF4;font-style:italic;padding-right:.06em}
+.c-l1 .xian{letter-spacing:-.02em}
+.c-year{margin-left:1.8mm;padding-top:1.2mm}
+.yr-pill{display:inline-block;background:#7C6CFF;color:#fff;font-size:7pt;font-weight:700;letter-spacing:.06em;padding:.45mm 2.2mm;border-radius:1.3mm}
+.yr-en{display:block;font-size:6.2pt;color:#222;margin-top:.8mm;line-height:1.32;font-weight:500;width:22mm}
+.c-l2{font-size:29pt;font-weight:900;line-height:1.13;letter-spacing:.004em;margin-top:.2mm}
+.c-l3{font-size:20pt;font-weight:600;letter-spacing:.36em;margin-top:1.8mm;color:#111}
+.c-tag{margin-top:2.4mm;font-size:7.2pt;font-weight:600;letter-spacing:.28em;color:#111;display:flex;align-items:center;gap:1.2mm}
+.c-tag .st{color:#F39442;font-size:6.2pt;letter-spacing:0;font-weight:700}
+
+/* ============ 跨页中缝竖条（视觉页右缘 / 分析页左缘，跨页镜像） ============ */
+/* 顶部不是直角：内缘是一段大圆角（半径＝条宽 5.9mm），顶端落在页缘一侧 */
+.sidebar{position:absolute;width:5.9mm;background:var(--bar);top:27.1mm;bottom:0}
+/* 顶端不是圆角，是一条 S 曲线：靠页缘一侧起点高、向内缘一侧收低。
+   clip-path:path() 的坐标单位是 px（1mm=3.7795px）→ 宽 22.3px，高 578px */
+.sidebar.r{right:0;clip-path:path("M 0 27.97 C 0 18.5 5.29 15.49 9.83 13.22 C 14.36 10.96 19.71 7.56 22.3 0 L 22.3 578 L 0 578 Z")}
+.sidebar.l{left:0;clip-path:path("M 0 0 C 2.59 7.56 7.94 10.96 12.47 13.22 C 17.01 15.49 22.3 18.5 22.3 27.97 L 22.3 578 L 0 578 Z")}
+
+/* ============ 视觉页（案例左页） ============ */
+.visual{background:#fff}
+/* 顶部暖白块：下沿是一条斜线（左低右高，斜率 -0.185 ≈ -10.5°），右边起于竖条内缘 x=6mm */
+.v-tint{position:absolute;left:0;top:0;right:0;height:87mm;background:linear-gradient(96deg,var(--va,#FFFEFC) 0%,var(--vb,#FFF3E7) 100%);
+  clip-path:polygon(0 0,100% 0,100% 64.2mm,0 86.4mm)}
+.kicker{position:absolute;left:9.5mm;top:5.4mm;font-size:6pt;letter-spacing:.33em;color:#3a3a3a;font-weight:500}
+.industry{position:absolute;right:4.2mm;top:5mm;writing-mode:vertical-rl;font-size:6.4pt;letter-spacing:.3em;color:#3a3a3a;font-weight:500}
+.v-logo{position:absolute;left:9.5mm;top:14.5mm;height:10mm;display:flex;align-items:center}
+.v-logo img{height:10mm;width:auto;max-width:44mm;object-fit:contain}
+.v-logo .txt{font-size:17pt;font-weight:900;color:var(--logo-color,#111);letter-spacing:.02em;line-height:1}
+.v-title{position:absolute;left:9.5mm;top:26mm;width:98mm;font-size:15pt;font-weight:800;line-height:1.42;letter-spacing:.008em;color:#111}
+.v-pills{position:absolute;left:9.5mm;top:44.2mm;display:flex;gap:1.6mm;flex-wrap:wrap}
+/* 照片：顶边也沿同一条斜线裁切（左右全出血） */
+.v-photo{position:absolute;left:0;right:0;top:64.2mm;bottom:0;overflow:hidden;background:#e9e6e1;
+  clip-path:polygon(0 23.3mm,100% 0,100% 100%,0 100%)}
+.v-photo img{width:100%;height:100%;object-fit:cover}
+.v-photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:7pt;color:#8a8a8a;letter-spacing:.2em}
+
+/* ============ 分析页（案例右页） ============ */
+.analysis{background:#fff}
+/* 顶部色块：下沿斜线（左低右高），左边起于竖条内缘 x=6mm */
+.an-tint{position:absolute;left:6mm;top:0;right:0;height:66mm;background:linear-gradient(96deg,var(--ta,#FEF5EC) 0%,var(--tb,#FDE8D3) 100%);
+  clip-path:polygon(0 0,100% 0,100% 43.2mm,0 65.4mm)}
+.an-badge{position:absolute;left:15.5mm;top:6.2mm;font-size:6.2pt;color:#2c2c2c;letter-spacing:.03em;font-weight:500}
+.an-title{position:absolute;left:15.5mm;top:11.6mm;width:70mm;font-size:16.5pt;font-weight:900;line-height:1.3;letter-spacing:.005em;color:#0f0f0f}
+.an-pills{position:absolute;left:15.5mm;top:25.6mm;display:flex;gap:1.2mm;flex-wrap:wrap;max-width:56mm}
+.an-members{position:absolute;left:15.5mm;top:32.2mm;font-size:6pt;letter-spacing:.02em;color:#2e2e2e;font-weight:500}
+/* 人像：与色块同形裁切（底边被斜线切掉） */
+.an-portrait{position:absolute;left:6mm;top:0;width:120mm;height:66mm;overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% 43.2mm,0 65.4mm);display:flex;align-items:flex-end;justify-content:flex-end}
+.an-portrait img{max-height:60mm;max-width:66mm;object-fit:contain;object-position:right bottom;mix-blend-mode:multiply}
+/* 标题旁配图（原书右上角是团队人像；报告类文体用「章节插图」占同一位置）
+   几何：x 64→121mm、y 14mm 起，底边沿色块同一条斜线裁切（斜线在 x=64 处 54.7mm、x=121 处 44.1mm） */
+.an-figure{position:absolute;left:70mm;top:14mm;width:51mm;height:41mm;overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% 30.1mm,0 40.7mm)}
+.an-figure img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+/* 无肖像时（报告类文体）的角标徽记：大号浅色章节号 */
+.an-emblem{position:absolute;right:5.5mm;top:7.5mm;font-size:44pt;font-weight:900;font-style:italic;
+  line-height:1;letter-spacing:-.03em;color:rgba(30,40,60,.10);user-select:none}
+/* 无二维码模式：why 区放宽到原版的 85mm */
+.page.analysis.no-qr .why{width:81mm}
+
+.an-body{position:absolute;left:15.5mm;top:65.0mm;bottom:8mm;width:100.2mm;display:flex;flex-direction:column}
+.an-cols{display:grid;grid-template-columns:47mm 47mm;column-gap:6.6mm;width:100.2mm}
+.col h3{font-size:7.6pt;font-weight:800;margin:0 0 2.4mm;padding-left:1.9mm;border-left:.35mm solid #1c1c1c;line-height:1.25;letter-spacing:.02em;color:#111}
+.col p{font-size:7.2pt;line-height:1.66;text-align:justify;color:#1c1c1c;letter-spacing:.004em}
+.col p + p{margin-top:1.5mm}
+
+.why{margin-top:auto;width:81mm;padding-top:6mm;color:var(--why-ink,#7C652F)}
+/* 原书：why 区是「白底 + 棕色字 + 金色横线」，不是米色底框 */
+.why-head{display:flex;align-items:center;gap:1.4mm;font-size:7.4pt;font-weight:800;letter-spacing:.02em;
+  color:var(--why-ink,#7C652F);line-height:1.2;padding-bottom:1.5mm;border-bottom:.16mm solid var(--why-line,#E7E1C0);margin-bottom:2.4mm}
+.why-head .ic{flex:none;width:3.4mm;height:5.2mm}
+.why-body{font-size:6.7pt;line-height:1.79;text-align:justify;color:var(--why-ink,#7C652F)}
+.why-body p + p{margin-top:1.4mm}
+
+.qr{position:absolute;right:6.5mm;bottom:6.5mm;width:20.5mm;text-align:center}
+.qr .code{width:20.5mm;height:20.5mm;background:#fff;border:.3mm solid #cfcfcf;border-radius:1.2mm;padding:1.2mm}
+.qr .code img,.qr .code svg{width:100%;height:100%;display:block}
+.qr .cap{margin-top:1.1mm;font-size:5.5pt;line-height:1.45;color:#2e2e2e;letter-spacing:.05em;font-weight:500}
+
+/* ============ 封底 ============ */
+.back{background:#fff;display:flex;align-items:center;justify-content:center}
+.back .brands{font-size:8.6pt;gap:3mm}
+.back .brand-mark,.back .brand-item .b{width:5.2mm;height:5.2mm;font-size:5.4pt}
+.back .brand-item img{height:5.4mm}
+
+/* ============ 通用：胶囊 / 文字溢出微调 ============ */
+.pill{display:inline-flex;align-items:center;gap:.8mm;border:.28mm solid #1c1c1c;border-radius:6mm;padding:.95mm 2.2mm;font-size:5.7pt;font-weight:600;letter-spacing:.01em;background:#fff;color:#111;white-space:nowrap;line-height:1.2}
+.pill .dot{width:2.2mm;height:2.2mm;border-radius:50%;background:linear-gradient(135deg,#2b6bff,#3ec1ff);flex:none}
+.pill.soft{border-color:#cfcfcf;background:#fff}
+
+/* 文本较长时的降级：由 build.py 自动探测后按页加 class（不依赖 JS） */
+.col.loose p{font-size:7.8pt;line-height:1.7}
+.col.loose2 p{font-size:8.3pt;line-height:1.72}
+.why.loose .why-body{font-size:7.1pt;line-height:1.85}
+.why.loose2 .why-body{font-size:7.5pt;line-height:1.88}
+.col.dense p{font-size:6.6pt;line-height:1.6}
+.col.tight p{font-size:6.05pt;line-height:1.52}
+.why.dense .why-body{font-size:6.2pt;line-height:1.68}
+.why.tight .why-body{font-size:5.8pt;line-height:1.6}
+.an-body.dense .why{padding-top:4mm}
+.an-body.tight .why{padding-top:3mm}
+.col.micro p{font-size:5.6pt;line-height:1.45}
+.why.micro .why-body{font-size:5.4pt;line-height:1.5}
+.an-body.micro .why{padding-top:2mm}
+
+/* 隐藏页码 / 页眉页脚：全书不设 —— 不生成任何这类元素 */
