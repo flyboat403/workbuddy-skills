@@ -12,6 +12,7 @@
 - 建对照表：`python scripts/build_policy_matrix.py --data 数据.json --out 对照表.xlsx`
   - 空白骨架：`--template 骨架.json`；只校验不生成：`--check-only`（校验失败退出码 1）。
 - 引文定位：`python scripts/cite_check.py 政策.md "完整短语"`。0 次命中即错挂；可并列多个短语或用 `--file`。
+- 三张清单：`python scripts/query_policy_lists.py --stats`；匹配 `--match 专业清单.txt --province 四川 --level 高职专科`（省×层次边界与映射见 `references/policy-lists.md`）
 - 表格口径：`python scripts/probe_tables.py 学籍表.xls [--sheet 名] [--dump]`
 - 师资审计：`python scripts/audit_faculty.py 花名册.xls --match "专业=关键词1,关键词2;专业B=关键词"`；交付版加 `--no-name`（默认输出姓名，属个人信息）。
 - 表稿比对：`python scripts/crosscheck_matrix.py --matrix 对照表.xlsx --draft 方案.md`
@@ -40,7 +41,7 @@
 - 提问工具：OpenCode 用 `question`，Claude Code 用 `AskUserQuestion`；技能正文统一写“选项式提问”，不要只绑定其中一个名字。裁决结果仍写入 `gates.json`。
 - 表格类重活（读写 xlsx、建表）按 `SKILL.md` 交给 `workbuddy-sheetagent`；本仓库脚本只做探测、生成与校验。
 - `assets/policy-library-guangyuan/` 仅限广元市**中职**。先读 `00-索引.md`，再用 `cite_check.py` 定位，不要通读五万字原文；广元高职只能用 01/02/09 作上位依据、03/04/06 证产业，另取省级高职文件。非广元案例必须先向用户索取当地政策与管理规则（见 `references/policy-sourcing.md`）。
-- `assets/职业教育专业目录.xlsx` 按**层次**+专业名或代码检索（中职/高职专科/职业本科三层），不要整表读入上下文；含 2025-12 增补 54 个专业。
+- `assets/职业教育专业目录.xlsx` 按**层次**+专业名或代码检索（中职/高职专科/职业本科三层，共 1518 个专业，与教育部 2026 年 7 月更新版一致），不要整表读入上下文；含 2025-12 增补 54 个专业、2026-07 增补 27 个专业（备注列标注「2026年7月增补」）；含全部 49 个国控专业（代码带 K，备注列标注「国家控制布点专业」）。
 
 ## 改 SKILL.md 时
 
@@ -48,7 +49,7 @@
 
 - frontmatter 含官方键 `name`/`description`/`license`，以及 SkillHub 发布必需的 `slug`/`displayName`/`version`/`summary`/`tags`。缺 `slug`、`version` 或 `displayName` 会被 `skillhub publish` 直接拒绝，修改时不要删；其余非标准键不要加。版本号要与正文末尾一致。
 - `description` 决定技能是否被激活，必须保留 WHAT + WHEN + 触发词（专业调整、组群、备案、国控、在校生过渡、撤销等），不要为了“简洁”删触发场景。
-- 正文控制在 300 行以内（当前 297）；新增细节放 `references/`，并在“参考文件怎么用”表里补“何时读 / 何时不读”。不要把 reference 整段抄回正文。
+- 正文控制在 300 行以内（当前 298）；description ≤ 300 字（当前 285）；新增细节放 `references/`，并在“参考文件怎么用”表里补“何时读 / 何时不读”。不要把 reference 整段抄回正文。
 - 中职/高职双适用是硬要求：新增规则先问“这条对高职也成立吗”，不能成立就写成层次条件；不要把中职案例、生师比、群规模、备案层级写成普适结论。
 - 只写会让人返工的非显然约束；不要加“什么是专业群”这类基础概念或通用写作建议。
 - 改脚本参数、字段或产物名时，同步更新 `SKILL.md` 的命令、`references/` 的字段表和 `verify_delivery.py` 的发现规则；不一致时以脚本为准。
